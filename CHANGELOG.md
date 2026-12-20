@@ -2,9 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.1.2] - Unreleased
+## [0.1.2] - 2026-12-20
+
+RustFerry 0.1.2 fixes five security advisories in the VS Code packaging tools. CLI commands and runtime behavior are unchanged. Install with Rust 1.92 or newer using `cargo install cargo-ferry --version 0.1.2 --locked`.
+
+### Changes
 
 - Update the VS Code packager to remove vulnerable versions of glob, minimatch and css-what from the development dependencies.
+- Use Node.js 24 to build VSIX packages and keep the extension compatible with VS Code 1.100.
+- Refresh the license inventory for the smaller set of development dependencies.
+
+### Packages on crates.io
+
+The CLI and runtime are [`cargo-ferry`](https://crates.io/crates/cargo-ferry/0.1.2) and [`rustferry`](https://crates.io/crates/rustferry/0.1.2). The matching libraries are [`rustferry-core`](https://crates.io/crates/rustferry-core/0.1.2), [`rustferry-codegen`](https://crates.io/crates/rustferry-codegen/0.1.2), [`rustferry-android`](https://crates.io/crates/rustferry-android/0.1.2), [`rustferry-apple`](https://crates.io/crates/rustferry-apple/0.1.2), [`rustferry-remote`](https://crates.io/crates/rustferry-remote/0.1.2), [`rustferry-github`](https://crates.io/crates/rustferry-github/0.1.2), and [`rustferry-ssh`](https://crates.io/crates/rustferry-ssh/0.1.2).
+
+### Platform coverage
+
+Artifact checks cover a signed and aligned arm64 Android APK and iOS Simulator app and extension bundles. Earlier device testing covered one Calculator APK on Android. Android emulator, iOS Simulator and physical iPhone runtime, general device deployment, and a development-signed remote IPA remain unverified.
+
+### Slint licensing and attribution
+
+[![Made with Slint](https://slint.dev/logo/MadeWithSlint-logo-light.svg)](https://slint.dev/)
+
+The default UI uses Slint. Publishers using its Royalty-Free License must provide the AboutSlint widget in an accessible About dialog or splash screen, or display the official badge on a public application or download page. GPLv3 and commercial licensing are also available. See [Slint licensing](https://slint.dev/pricing.html).
 
 ## [0.1.1] - 2026-12-20
 

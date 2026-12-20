@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Update the VSIX packager and its development dependencies to address five security advisories. The extension still supports VS Code 1.100.
+
 ## 0.1.1
 
 - Update Vitest, ESLint and typescript-eslint and refresh the development lockfile.

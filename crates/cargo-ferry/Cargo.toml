@@ -35,14 +35,14 @@ directories.workspace = true
 fs2.workspace = true
 keyring.workspace = true
 libc.workspace = true
-rustferry-android = { version = "=0.1.1", path = "../rustferry-android" }
-rustferry-apple = { version = "=0.1.1", path = "../rustferry-apple" }
-rustferry-codegen = { version = "=0.1.1", path = "../rustferry-codegen" }
-rustferry-core = { version = "=0.1.1", path = "../rustferry-core" }
-rustferry-github = { version = "=0.1.1", path = "../rustferry-github", features = ["secure-job-log-http"] }
-rustferry-remote = { version = "=0.1.1", path = "../rustferry-remote" }
-rustferry-ssh = { version = "=0.1.1", path = "../rustferry-ssh" }
-rustferry-runtime-contract = { package = "rustferry", version = "=0.1.1", path = "../rustferry", default-features = false }
+rustferry-android = { version = "=0.1.2", path = "../rustferry-android" }
+rustferry-apple = { version = "=0.1.2", path = "../rustferry-apple" }
+rustferry-codegen = { version = "=0.1.2", path = "../rustferry-codegen" }
+rustferry-core = { version = "=0.1.2", path = "../rustferry-core" }
+rustferry-github = { version = "=0.1.2", path = "../rustferry-github", features = ["secure-job-log-http"] }
+rustferry-remote = { version = "=0.1.2", path = "../rustferry-remote" }
+rustferry-ssh = { version = "=0.1.2", path = "../rustferry-ssh" }
+rustferry-runtime-contract = { package = "rustferry", version = "=0.1.2", path = "../rustferry", default-features = false }
 rpassword.workspace = true
 same-file.workspace = true
 schemars.workspace = true

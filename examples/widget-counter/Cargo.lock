@@ -3370,7 +3370,7 @@ dependencies = [
 
 [[package]]
 name = "rustferry"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "android-activity 0.6.1",
  "jni 0.22.4",
