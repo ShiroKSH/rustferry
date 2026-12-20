@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.3] - Unreleased
+
 ## [0.1.2] - 2026-12-20
 
 RustFerry 0.1.2 fixes five security advisories in the VS Code packaging tools. CLI commands and runtime behavior are unchanged. Install with Rust 1.92 or newer using `cargo install cargo-ferry --version 0.1.2 --locked`.
