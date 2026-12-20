@@ -909,6 +909,7 @@ fn create_product_zip(
         .compression_method(CompressionMethod::Stored)
         .compression_level(None)
         .last_modified_time(DateTime::default())
+        .system(zip::System::Unix)
         .unix_permissions(0o755);
     writer
         .add_directory(format!("{root_name}/"), directory_options)
@@ -1012,6 +1013,7 @@ fn write_zip_entry(
         .compression_method(CompressionMethod::Stored)
         .compression_level(None)
         .last_modified_time(DateTime::default())
+        .system(zip::System::Unix)
         .unix_permissions(mode)
         .large_file(false);
     writer
@@ -2026,8 +2028,6 @@ fn io_error(operation: &'static str, source: io::Error) -> SignedProductError {
 
 #[cfg(test)]
 mod tests {
-    use std::io::Write as _;
-
     use super::*;
 
     #[test]

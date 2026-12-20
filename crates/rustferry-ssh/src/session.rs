@@ -1947,7 +1947,7 @@ mod tests {
             .expect("replace source archive");
         let (error, client) = run_failure(&fixture, Vec::new(), "source-mismatch");
         assert_eq!(error, SnapshotSessionClientError::SourceArchiveMismatch);
-        assert!(client.is_empty());
+        assert_eq!(client.len(), 0);
     }
 
     #[test]

@@ -1326,6 +1326,7 @@ fn descriptor(path: &Utf8Path) -> SourceArchive {
 
 fn fixed_options(executable: bool) -> SimpleFileOptions {
     SimpleFileOptions::default()
+        .system(zip::System::Unix)
         .compression_method(CompressionMethod::Stored)
         .compression_level(None)
         .last_modified_time(DateTime::default())

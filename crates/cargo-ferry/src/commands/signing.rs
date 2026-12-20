@@ -1332,11 +1332,11 @@ mod tests {
     fn signing_doctor_failures_are_typed_and_context_free() {
         let unavailable = super::signing_readiness_unavailable();
         assert_eq!(unavailable.code(), "signing_readiness_unavailable");
-        assert!(unavailable.details().is_empty());
+        assert_eq!(unavailable.details().len(), 0);
 
         let not_ready = super::signing_not_ready();
         assert_eq!(not_ready.code(), "github_signing_not_ready");
-        assert!(not_ready.details().is_empty());
+        assert_eq!(not_ready.details().len(), 0);
         assert_ne!(not_ready.exit_code(), 0);
     }
 

@@ -33,9 +33,9 @@ import { createNewProject } from "./newProject.js";
 import { OperationCommands } from "./operations.js";
 import type { CommandServices } from "./types.js";
 
-export function registerCommands(services: CommandServices): readonly vscode.Disposable[] {
+export function registerCommands(services: CommandServices): readonly Pick<vscode.Disposable, "dispose">[] {
   const operations = new OperationCommands(services);
-  const subscriptions: vscode.Disposable[] = [operations];
+  const subscriptions: Pick<vscode.Disposable, "dispose">[] = [operations];
   const register = (command: string, handler: (...args: readonly unknown[]) => unknown): void => {
     subscriptions.push(vscode.commands.registerCommand(command, async (...args: readonly unknown[]) => {
       try {

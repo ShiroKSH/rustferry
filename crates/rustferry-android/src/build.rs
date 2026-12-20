@@ -763,7 +763,7 @@ fn compile_bridge_classes(
     if let Ok(classes) =
         collect_explicit_dex_inputs(std::slice::from_ref(&plan.paths.bridge_classes))
         && !classes.is_empty()
-        && fs::read_to_string(&marker).ok().is_some_and(|expected| {
+        && fs::read_to_string(&marker).is_ok_and(|expected| {
             file_set_fingerprint(&classes).ok().as_deref() == Some(expected.trim())
         })
     {

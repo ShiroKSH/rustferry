@@ -2747,6 +2747,7 @@ mod tests {
         let mut archive = ZipWriter::new(file);
         let options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Stored)
+            .system(zip::System::Unix)
             .unix_permissions(0o644);
         archive
             .start_file("Payload/App.app/Info.plist", options)

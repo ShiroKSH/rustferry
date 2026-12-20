@@ -109,9 +109,18 @@ jobs:
           ' "$messages" | tail -n 1)"
           test -n "$rustferry_rlib"
           test -n "$serde_rlib"
+          # Cargo can place each dependency in a separate artifact directory.
+          library_paths=()
+          while IFS= read -r directory; do
+            library_paths+=(-L "dependency=$directory")
+          done < <(jq -r '
+            select(.reason == "compiler-artifact")
+            | .filenames[] | sub("/[^/]+$"; "")
+          ' "$messages" | sort -u)
+          test "${#library_paths[@]}" -gt 0
           for page in docs/cookbook/*.md; do
             rustdoc --test "$page" --edition 2024 \
-              -L dependency=target/debug/deps \
+              "${library_paths[@]}" \
               --extern "rustferry=$rustferry_rlib" \
               --extern "serde=$serde_rlib"
           done

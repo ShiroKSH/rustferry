@@ -636,6 +636,6 @@ mod tests {
             crate::haptics::selection(),
             Err(Error::unsupported(Operation::Haptics))
         );
-        assert!(runtime.haptic_calls().is_empty());
+        assert_eq!(runtime.haptic_calls().len(), 0);
     }
 }

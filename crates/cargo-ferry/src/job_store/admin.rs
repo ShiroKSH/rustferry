@@ -6630,13 +6630,14 @@ mod tests {
             )
             .unwrap();
         drop(retry_lease);
-        assert!(
+        assert_eq!(
             fixture
                 .store
                 .plan_prune(1_000, 10)
                 .unwrap()
                 .candidates
-                .is_empty()
+                .len(),
+            0
         );
         fixture
             .store
@@ -7338,13 +7339,14 @@ mod tests {
             persist_local_artifact(&fixture, "job-prune-local-artifact", b"retained bytes");
         mark_job_failed(&fixture, &artifact_ref.local_job_id);
 
-        assert!(
+        assert_eq!(
             fixture
                 .store
                 .plan_prune(1_000, 10)
                 .unwrap()
                 .candidates
-                .is_empty()
+                .len(),
+            0
         );
         assert_eq!(fs::read(path).unwrap(), b"retained bytes");
     }
@@ -7380,13 +7382,14 @@ mod tests {
         drop(retry_lease);
         mark_job_failed(&fixture, &child.local_job_id);
 
-        assert!(
+        assert_eq!(
             fixture
                 .store
                 .plan_prune(1_000, 10)
                 .unwrap()
                 .candidates
-                .is_empty()
+                .len(),
+            0
         );
         assert_eq!(fs::read(path).unwrap(), b"lineage retained bytes");
     }

@@ -21,8 +21,7 @@ include = [
 [dependencies]
 base64.workspace = true
 camino.workspace = true
-rustferry-core = { version = "=0.1.0", path = "../rustferry-core" }
-rustferry-remote = { version = "=0.1.0", path = "../rustferry-remote" }
+rustferry-remote = { version = "=0.1.1", path = "../rustferry-remote" }
 same-file.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -33,6 +32,9 @@ uuid.workspace = true
 
 [target.'cfg(unix)'.dependencies]
 libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+rustferry-core = { version = "=0.1.1", path = "../rustferry-core" }
 
 [dev-dependencies]
 semver.workspace = true

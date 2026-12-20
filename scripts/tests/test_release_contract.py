@@ -16,7 +16,8 @@ SPEC.loader.exec_module(MODULE)
 
 class ReleaseContractTests(unittest.TestCase):
     def test_repository_contract(self) -> None:
-        failures, checked_edges = MODULE.validate(ROOT, "0.1.0")
+        version = MODULE.read_toml(ROOT / "Cargo.toml")["workspace"]["package"]["version"]
+        failures, checked_edges = MODULE.validate(ROOT, version)
         self.assertEqual(failures, [])
         self.assertGreater(checked_edges, 0)
 

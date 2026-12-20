@@ -24,7 +24,6 @@ camino.workspace = true
 cap-std.workspace = true
 goblin.workspace = true
 hex.workspace = true
-libc.workspace = true
 plist.workspace = true
 same-file.workspace = true
 schemars.workspace = true
@@ -39,7 +38,7 @@ uuid.workspace = true
 zip.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-rustferry-core = { version = "=0.1.0", path = "../rustferry-core" }
+rustferry-core = { version = "=0.1.1", path = "../rustferry-core" }
 
 [dev-dependencies]
 tempfile.workspace = true

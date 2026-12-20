@@ -2354,7 +2354,7 @@ mod tests {
         });
         let plan = reveal_plan(path).unwrap();
         assert!(plan.program.is_absolute());
-        assert!(!plan.arguments.is_empty());
+        assert_ne!(plan.arguments.len(), 0);
         assert!(plan.current_directory.is_absolute());
         assert_ne!(plan.current_directory, path.parent().unwrap());
         let environment_names = plan
@@ -2427,7 +2427,10 @@ mod tests {
             signature_evidence_from_manifests(&[manifest.clone()], &ipa, false),
             ArtifactSignatureEvidenceV1::Signed
         );
-        assert!(remote_validation_levels_from_manifests(&[manifest], &unrelated).is_empty());
+        assert_eq!(
+            remote_validation_levels_from_manifests(&[manifest], &unrelated).len(),
+            0
+        );
     }
 
     fn persist_removal_test_artifact(

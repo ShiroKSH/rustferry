@@ -3798,7 +3798,7 @@ mod tests {
                 ),
                 Err(GithubJobLogError::Cancelled)
             );
-            assert!(events.is_empty());
+            assert_eq!(events.len(), 0);
         }
     }
 
@@ -3839,6 +3839,6 @@ mod tests {
             fetcher.fetch_attempt(&identity(), &token),
             Err(GithubJobLogError::Cancelled)
         );
-        assert!(fetcher.client().requests.is_empty());
+        assert_eq!(fetcher.client().requests.len(), 0);
     }
 }

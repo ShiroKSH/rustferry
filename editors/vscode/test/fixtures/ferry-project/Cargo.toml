@@ -7,4 +7,4 @@ publish = false
 [workspace]
 
 [dependencies]
-rustferry = { version = "=0.1.0", path = "../../../../../crates/rustferry", default-features = false }
+rustferry = { version = "=0.1.1", path = "../../../../../crates/rustferry", default-features = false }

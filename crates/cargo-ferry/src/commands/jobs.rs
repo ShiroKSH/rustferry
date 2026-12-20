@@ -4227,7 +4227,7 @@ mod tests {
         let artifacts =
             artifacts_output(&store, &record.local_job_id, false).expect("job artifacts");
         assert!(!artifacts.dry_run);
-        assert!(artifacts.artifacts.is_empty());
+        assert_eq!(artifacts.artifacts.len(), 0);
         let mapped = JobArtifactV1::from(&artifact);
         assert_eq!(mapped.kind, "xcarchive");
         assert_eq!(
@@ -4657,7 +4657,7 @@ mod tests {
 
         let empty = read_filtered_job_log_page(&store, &record.local_job_id, 2, 2, Some("missing"))
             .expect("empty filtered page");
-        assert!(empty.0.is_empty());
+        assert_eq!(empty.0.len(), 0);
         assert_eq!(empty.1, 2);
         assert!(!empty.2);
     }
@@ -4814,7 +4814,7 @@ mod tests {
 
         assert!(!snapshot.provider_full_logs);
         assert_eq!(snapshot.log_scope, JOB_LOG_SCOPE);
-        assert!(snapshot.events.is_empty());
+        assert_eq!(snapshot.events.len(), 0);
     }
 
     #[test]
@@ -5088,7 +5088,7 @@ mod tests {
         })
         .expect_err("invalid retry preflight");
         assert_eq!(error.code(), "retry_force_required");
-        assert!(trace.borrow().steps.is_empty());
+        assert_eq!(trace.borrow().steps.len(), 0);
 
         let current_source_trace = Rc::new(RefCell::new(FakeRetryTrace::default()));
         execute_after_retry_preflight(&failed, false, true, || {
@@ -5109,7 +5109,7 @@ mod tests {
         })
         .expect_err("uncertain cancellation preflight");
         assert_eq!(error.code(), "retry_cancellation_uncertain");
-        assert!(trace.borrow().steps.is_empty());
+        assert_eq!(trace.borrow().steps.len(), 0);
 
         for status in [
             StoredCancellationStatus::Requested,
@@ -5123,7 +5123,7 @@ mod tests {
             })
             .expect_err("pending cancellation preflight");
             assert_eq!(error.code(), "retry_cancellation_pending");
-            assert!(trace.borrow().steps.is_empty());
+            assert_eq!(trace.borrow().steps.len(), 0);
         }
 
         failed.cancellation_status = StoredCancellationStatus::NotRequested;
@@ -5135,7 +5135,7 @@ mod tests {
         })
         .expect_err("unconfirmed provider cleanup preflight");
         assert_eq!(error.code(), "retry_cleanup_not_safe");
-        assert!(trace.borrow().steps.is_empty());
+        assert_eq!(trace.borrow().steps.len(), 0);
     }
 
     #[test]
@@ -5350,14 +5350,14 @@ mod tests {
             child.retry_lineage.parent_job_id.as_ref(),
             Some(&parent.local_job_id)
         );
-        assert!(child.retry_lineage.child_job_ids.is_empty());
+        assert_eq!(child.retry_lineage.child_job_ids.len(), 0);
         assert!(child.provider_job_id.is_none());
         assert!(child.provider_run_id.is_none());
         assert!(child.submitted_at_ms.is_none());
         assert!(child.terminal_outcome.is_none());
         assert!(child.compile_evidence.is_none());
         assert!(child.signed_cleanup_evidence.is_none());
-        assert!(child.artifacts.is_empty());
+        assert_eq!(child.artifacts.len(), 0);
         assert!(child.log_location.is_none());
         assert_eq!(child.cleanup_status, StoredCleanupStatus::NotStarted);
         assert_eq!(

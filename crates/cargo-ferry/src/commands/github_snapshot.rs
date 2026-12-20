@@ -819,7 +819,7 @@ mod tests {
         assert_eq!(first.plan.archive.status, "computed_after_consent");
         assert_eq!(first.plan.source_repository_visibility, "public");
         assert!(!first.plan.ref_deletion_erases_objects);
-        assert!(first.plan.external_paths.is_empty());
+        assert_eq!(first.plan.external_paths.len(), 0);
         assert_eq!(first.plan.path_dependencies, ["shared"]);
         let rendered = render_snapshot_consent(&first);
         assert!(rendered.contains("PUBLIC GitHub object database"));
@@ -861,7 +861,7 @@ mod tests {
                 assert_eq!(operation_id, request.operation_id);
                 assert_eq!(created_at_ms, 123_456);
                 assert!(inputs.expected_archive().size > 0);
-                assert!(!inputs.descriptor_bytes().is_empty());
+                assert_ne!(inputs.descriptor_bytes().len(), 0);
                 assert!(stage_path.join(GIT_SNAPSHOT_STAGE_ARCHIVE_FILE).is_file());
                 assert!(
                     stage_path

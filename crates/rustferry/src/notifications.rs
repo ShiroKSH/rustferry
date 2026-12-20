@@ -367,7 +367,7 @@ mod tests {
         schedule(request).unwrap();
         assert_eq!(pending().unwrap().len(), 1);
         cancel(&NotificationId::parse("later").unwrap()).unwrap();
-        assert!(pending().unwrap().is_empty());
+        assert_eq!(pending().unwrap().len(), 0);
 
         show_now(Notification::new("now", "Hello", "now")).unwrap();
         assert_eq!(delivered().unwrap().len(), 1);

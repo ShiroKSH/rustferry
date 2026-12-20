@@ -483,7 +483,7 @@ mod tests {
         let artifacts =
             collect_cargo_artifacts(json.as_bytes(), "aarch64-linux-android", "weather", &target)
                 .unwrap();
-        assert!(artifacts.dependency_dex_files.is_empty());
-        assert!(artifacts.build_script_out_dirs.is_empty());
+        assert_eq!(artifacts.dependency_dex_files.len(), 0);
+        assert_eq!(artifacts.build_script_out_dirs.len(), 0);
     }
 }

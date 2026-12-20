@@ -3342,6 +3342,7 @@ mod tests {
         let mut writer = ZipWriter::new(create_private_file(path).unwrap());
         let options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Stored)
+            .system(zip::System::Unix)
             .unix_permissions(0o600);
         for name in names {
             writer.start_file(*name, options).unwrap();

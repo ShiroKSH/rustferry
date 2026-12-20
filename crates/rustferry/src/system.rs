@@ -265,6 +265,6 @@ mod tests {
             assert!(matches!(error, Error::InvalidInput { field: "URL", .. }));
         }
 
-        assert!(runtime.opened_urls().is_empty());
+        assert_eq!(runtime.opened_urls().len(), 0);
     }
 }

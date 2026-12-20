@@ -26,14 +26,14 @@ camino.workspace = true
 directories.workspace = true
 fs2.workspace = true
 hex.workspace = true
-rustferry-codegen = { version = "=0.1.0", path = "../rustferry-codegen" }
-rustferry-core = { version = "=0.1.0", path = "../rustferry-core" }
+rustferry-codegen = { version = "=0.1.1", path = "../rustferry-codegen" }
+rustferry-core = { version = "=0.1.1", path = "../rustferry-core" }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 thiserror.workspace = true
 uuid.workspace = true
-zip = { version = "8.6.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+zip.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

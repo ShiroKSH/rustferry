@@ -66,7 +66,7 @@ class ExtensionController implements vscode.Disposable {
   readonly #projects: WorkspaceProjects;
   readonly #diagnostics = new RustFerryDiagnostics();
   readonly #validation: ConfigValidationCoordinator;
-  readonly #disposables: vscode.Disposable[] = [];
+  readonly #disposables: Pick<vscode.Disposable, "dispose">[] = [];
   readonly #invocations = new Map<string, Promise<CliInvocation>>();
   readonly #clients = new Map<string, Promise<CliClient>>();
   #missingCliNotified = false;

@@ -2278,14 +2278,13 @@ fn published_link_matches(link: &PublishedLink) -> Result<bool, GithubArtifactEr
                 PrivateFileLinkState::PublicationPair,
             )
             .is_err())
-        || !open_files_match(&link.linked_file, &link.staging_file)?
-        || !path_matches_file(&link.path, &link.linked_file)?
-        || (!link.staging_removed.get()
-            && !path_matches_file(&link.staging_path, &link.staging_file)?)
     {
         return Ok(false);
     }
-    Ok(true)
+    Ok(open_files_match(&link.linked_file, &link.staging_file)?
+        && path_matches_file(&link.path, &link.linked_file)?
+        && (link.staging_removed.get()
+            || path_matches_file(&link.staging_path, &link.staging_file)?))
 }
 
 #[cfg(windows)]
@@ -2879,6 +2878,7 @@ mod tests {
         let mut writer = ZipWriter::new(file);
         let options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Stored)
+            .system(zip::System::Unix)
             .unix_permissions(0o644);
         for (name, bytes) in [
             ("App.app/Info.plist", b"plist".as_slice()),
@@ -3467,6 +3467,7 @@ mod tests {
         let mut writer = ZipWriter::new(&mut bytes);
         let options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Stored)
+            .system(zip::System::Unix)
             .unix_permissions(0o644);
         writer
             .start_file("Payload/App.app/Info.plist", options)
@@ -3693,6 +3694,7 @@ mod tests {
         let mut writer = ZipWriter::new(file);
         let options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Stored)
+            .system(zip::System::Unix)
             .unix_permissions(0o644);
         for (name, bytes) in [
             (DEVELOPMENT_IPA_NAME, ipa),
@@ -3713,6 +3715,7 @@ mod tests {
         let mut writer = ZipWriter::new(file);
         let directory_options = SimpleFileOptions::default()
             .compression_method(CompressionMethod::Stored)
+            .system(zip::System::Unix)
             .unix_permissions(0o755);
         if let Some(archive_root) = prefix.strip_suffix("Products/Applications/") {
             writer
@@ -3720,6 +3723,7 @@ mod tests {
                 .unwrap();
             let options = SimpleFileOptions::default()
                 .compression_method(CompressionMethod::Stored)
+                .system(zip::System::Unix)
                 .unix_permissions(0o644);
             writer
                 .start_file(format!("{archive_root}Info.plist"), options)
@@ -3730,9 +3734,15 @@ mod tests {
         }
         for index in 0..source.len() {
             let mut entry = source.by_index(index).unwrap();
-            let relative = entry.name().strip_prefix("Payload/").unwrap().to_owned();
+            let relative = entry
+                .name()
+                .unwrap()
+                .strip_prefix("Payload/")
+                .unwrap()
+                .to_owned();
             let options = SimpleFileOptions::default()
                 .compression_method(CompressionMethod::Stored)
+                .system(zip::System::Unix)
                 .unix_permissions(entry.unix_mode().unwrap_or(0o644) & 0o777);
             writer
                 .start_file(format!("{prefix}{relative}"), options)

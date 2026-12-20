@@ -88,7 +88,7 @@ fn jobs_show_reports_a_missing_exact_local_id_without_provider_access() {
     let value: Value = serde_json::from_slice(&output.stdout).expect("jobs show error JSON");
     assert_eq!(value["status"], "error");
     assert_eq!(value["error"]["code"], "job_not_found");
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     assert!(!config.exists(), "read-only show created a fresh store");
 }
 
@@ -359,7 +359,7 @@ fn jobs_logs_filter_exact_unix_milliseconds_and_emit_honest_ndjson() {
         .output()
         .expect("stream durable events");
     assert_eq!(streamed.status.code(), Some(4));
-    assert!(streamed.stderr.is_empty());
+    assert_eq!(streamed.stderr.len(), 0);
     let lines = streamed
         .stdout
         .split(|byte| *byte == b'\n')
@@ -843,7 +843,7 @@ fn run_ide_json(config: &std::path::Path, arguments: &[&str]) -> Value {
         String::from_utf8_lossy(&output.stdout),
         String::from_utf8_lossy(&output.stderr),
     );
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     serde_json::from_slice(&output.stdout).expect("IDE jobs JSON")
 }
 

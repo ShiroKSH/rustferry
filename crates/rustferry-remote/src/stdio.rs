@@ -895,7 +895,7 @@ mod tests {
             encode_worker_stdio_response(&mut output, &response),
             Err(WorkerStdioCodecError::InvalidResponse)
         );
-        assert!(output.is_empty());
+        assert_eq!(output.len(), 0);
     }
 
     #[test]
@@ -903,6 +903,6 @@ mod tests {
         let mut output = BoundedOutput::new(3);
         assert!(output.write_all(b"four").is_err());
         assert!(output.exceeded);
-        assert!(output.bytes.is_empty());
+        assert_eq!(output.bytes.len(), 0);
     }
 }

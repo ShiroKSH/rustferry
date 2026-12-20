@@ -772,7 +772,7 @@ mod tests {
                 | "CODE_SIGNING_REQUIRED=NO"
         )));
         assert!(plan.generated_root.starts_with(root.join("target/ferry")));
-        assert!(!plan.generated_files.is_empty());
+        assert_ne!(plan.generated_files.len(), 0);
         assert_eq!(plan.asset_packaging, IosAssetPackaging::CompiledCatalog);
     }
 

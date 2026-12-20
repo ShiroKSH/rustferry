@@ -794,7 +794,13 @@ pub fn inspect_ipa(
                 path: path.to_owned(),
                 message: error.to_string(),
             })?;
-        let name = entry.name().to_owned();
+        let name = entry
+            .name()
+            .map_err(|error| ArtifactError::Zip {
+                path: path.to_owned(),
+                message: error.to_string(),
+            })?
+            .into_owned();
         validate_zip_name(path, &name)?;
         if !exact.insert(name.clone()) {
             return invalid_ipa(path, format!("duplicate ZIP entry `{name}`"));
