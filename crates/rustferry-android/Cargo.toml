@@ -26,8 +26,8 @@ camino.workspace = true
 directories.workspace = true
 fs2.workspace = true
 hex.workspace = true
-rustferry-codegen = { version = "=0.1.1", path = "../rustferry-codegen" }
-rustferry-core = { version = "=0.1.1", path = "../rustferry-core" }
+rustferry-codegen = { version = "=0.1.2", path = "../rustferry-codegen" }
+rustferry-core = { version = "=0.1.2", path = "../rustferry-core" }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

@@ -23,8 +23,8 @@ camino.workspace = true
 goblin.workspace = true
 hex.workspace = true
 log = { workspace = true, optional = true }
-rustferry-core = { version = "=0.1.1", path = "../rustferry-core" }
-rustferry-remote = { version = "=0.1.1", path = "../rustferry-remote" }
+rustferry-core = { version = "=0.1.2", path = "../rustferry-core" }
+rustferry-remote = { version = "=0.1.2", path = "../rustferry-remote" }
 same-file.workspace = true
 semver.workspace = true
 serde.workspace = true

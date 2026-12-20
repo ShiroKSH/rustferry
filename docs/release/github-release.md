@@ -12,17 +12,17 @@ Create the public release only after:
 Create and push an annotated tag from the verified `master` commit:
 
 ```console
-git tag -a v0.1.1 -m "RustFerry 0.1.1"
-git push origin refs/tags/v0.1.1
+git tag -a v0.1.2 -m "RustFerry 0.1.2"
+git push origin refs/tags/v0.1.2
 ```
 
-Use the assembly's `RELEASE_NOTES.md`, which includes the complete `0.1.1` changelog section and the exact source revision. Check the crates.io package list, `cargo install cargo-ferry --locked`, Rust 1.92 minimum, platform evidence, runtime limitations and Slint licensing and attribution section. Keep the official `#MadeWithSlint` badge unchanged. Publish the stable release with the following command.
+Use the assembly's `RELEASE_NOTES.md`, which includes the complete `0.1.2` changelog section and the exact source revision. Check the crates.io package list, `cargo install cargo-ferry --locked`, Rust 1.92 minimum, platform evidence, runtime limitations and Slint licensing and attribution section. Keep the official `#MadeWithSlint` badge unchanged. Publish the stable release with the following command.
 
 ```console
-gh release create v0.1.1 \
+gh release create v0.1.2 \
   --verify-tag \
   --latest \
-  --title "RustFerry 0.1.1" \
+  --title "RustFerry 0.1.2" \
   --notes-file RELEASE_NOTES.md
 ```
 
