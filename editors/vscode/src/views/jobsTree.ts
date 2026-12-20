@@ -30,6 +30,8 @@ type JobElement =
   | JobArtifactItem
   | JobLogCoverageItem
   | JobLogItem
+  | JobLogLoadMoreItem
+  | JobLogFollowItem
   | DetailItem
   | MessageItem;
 

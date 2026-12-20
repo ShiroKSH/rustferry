@@ -2,6 +2,7 @@
 
 ## 0.1.1
 
+- Update Vitest, ESLint and typescript-eslint and refresh the development lockfile.
 - Update discovery metadata and test the extension with RustFerry 0.1.1.
 
 ## 0.1.0
