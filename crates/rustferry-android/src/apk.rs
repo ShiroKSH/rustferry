@@ -138,6 +138,7 @@ pub fn inject_apk_entries(
     })?;
     let options = SimpleFileOptions::default()
         .compression_method(CompressionMethod::Stored)
+        .system(zip::System::Unix)
         .unix_permissions(0o644);
     for (entry, path) in additions {
         writer

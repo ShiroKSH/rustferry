@@ -2464,7 +2464,9 @@ fn write_verified_zip_entry(
     }
 
     let mode = if expected.executable { 0o755 } else { 0o644 };
+    // The bundle format requires Unix modes even when the writer runs on Windows.
     let options = SimpleFileOptions::default()
+        .system(zip::System::Unix)
         .compression_method(CompressionMethod::Stored)
         .compression_level(None)
         .last_modified_time(DateTime::default())

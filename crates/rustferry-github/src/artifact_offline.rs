@@ -1246,6 +1246,7 @@ fn write_signed_outer(
     let mut writer = ZipWriter::new(file);
     let options = SimpleFileOptions::default()
         .compression_method(CompressionMethod::Stored)
+        .system(zip::System::Unix)
         .unix_permissions(0o600);
     for name in required_names {
         let source = files
@@ -2085,6 +2086,7 @@ mod tests {
         for (name, mode) in entries {
             let options = SimpleFileOptions::default()
                 .compression_method(CompressionMethod::Stored)
+                .system(zip::System::Unix)
                 .unix_permissions(*mode);
             if mode & 0o170_000 == 0o120_000 {
                 writer.add_symlink(*name, "target", options).unwrap();
