@@ -12,7 +12,7 @@ fn handshake_is_one_direct_v1_object_with_the_frozen_job_commands() {
         .output()
         .expect("IDE handshake");
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
 
     let value: Value = serde_json::from_slice(&output.stdout).expect("direct handshake JSON");
     assert_eq!(value["protocol_version"], 1);
@@ -70,7 +70,7 @@ fn jobs_list_echoes_the_exact_workspace_without_a_reporter_envelope() {
         .output()
         .expect("IDE jobs list");
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
 
     let value: Value = serde_json::from_slice(&output.stdout).expect("direct jobs JSON");
     assert_eq!(value["protocol_version"], 1);
@@ -103,7 +103,7 @@ fn remote_submit_rejects_non_exact_consent_before_workspace_access() {
         .output()
         .expect("invalid IDE consent");
     assert!(!output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let value: Value = serde_json::from_slice(&output.stdout).expect("direct consent error JSON");
     assert_eq!(value["protocol_version"], 1);
     assert_eq!(value["error"]["code"], "remote_build_consent_invalid");
@@ -118,7 +118,7 @@ fn generated_schema_equals_both_frozen_checked_in_copies() {
         .output()
         .expect("IDE schema");
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let generated: Value = serde_json::from_slice(&output.stdout).expect("generated schema JSON");
     let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
     let canonical: Value = serde_json::from_slice(

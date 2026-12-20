@@ -821,17 +821,14 @@ fn is_executable_file(path: &Utf8Path) -> bool {
     let Ok(metadata) = fs::metadata(path) else {
         return false;
     };
-    if !metadata.is_file() {
-        return false;
-    }
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        metadata.permissions().mode() & 0o111 != 0
+        metadata.is_file() && metadata.permissions().mode() & 0o111 != 0
     }
     #[cfg(not(unix))]
     {
-        true
+        metadata.is_file()
     }
 }
 
@@ -1577,7 +1574,7 @@ mod tests {
             panic!("non-allowlisted reference unexpectedly resolved");
         };
         assert_eq!(error.code(), "secret.reference_not_allowed");
-        assert!(resolver.into_lookup().requested.is_empty());
+        assert_eq!(resolver.into_lookup().requested.len(), 0);
     }
 
     #[test]

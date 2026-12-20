@@ -6399,7 +6399,7 @@ mod tests {
         let store = JobStore::open_at_read_only(&root).unwrap();
         let local_job_id = LocalJobId::new("job-absent-read-only").unwrap();
 
-        assert!(store.list_latest(10).unwrap().is_empty());
+        assert_eq!(store.list_latest(10).unwrap().len(), 0);
         assert!(matches!(
             store.latest(&local_job_id),
             Err(JobStoreError::JobNotFound { .. })
@@ -6579,7 +6579,7 @@ mod tests {
             ensure_private_directory(&fixture.store.version_root().join(incomplete.as_str()))
                 .unwrap(),
         );
-        assert!(fixture.store.list_latest(10).unwrap().is_empty());
+        assert_eq!(fixture.store.list_latest(10).unwrap().len(), 0);
         assert!(matches!(
             fixture.store.latest(&incomplete),
             Err(JobStoreError::JobNotFound { .. })
@@ -6744,19 +6744,21 @@ mod tests {
         );
         drop(retained_shared_reader);
 
-        assert!(
+        assert_eq!(
             fixture
                 .store
                 .list_latest_for_project(canonical_root, &foreign_identity, 10)
                 .unwrap()
-                .is_empty()
+                .len(),
+            0
         );
-        assert!(
+        assert_eq!(
             fixture
                 .store
                 .list_latest_for_project(&foreign.project.canonical_root, filesystem_identity, 10,)
                 .unwrap()
-                .is_empty()
+                .len(),
+            0
         );
         assert!(matches!(
             fixture

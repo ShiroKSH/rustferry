@@ -1579,8 +1579,10 @@ mod platform {
                 .filter(|end| *end <= bytes)
                 .ok_or_else(directory_identity_error)?;
             let name = raw_buffer[name_start..name_end]
-                .chunks_exact(size_of::<u16>())
-                .map(|unit| u16::from_le_bytes([unit[0], unit[1]]))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|&unit| u16::from_le_bytes(unit))
                 .collect::<Vec<_>>();
             entries.push(DirectoryEntryIdentity {
                 name: OsString::from_wide(&name),

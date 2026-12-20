@@ -3967,8 +3967,8 @@ fn decode_base64(value: &str) -> Option<Vec<u8>> {
         return None;
     }
     let mut output = Vec::with_capacity(value.len() / 4 * 3);
-    let chunks = value.as_bytes().chunks_exact(4);
-    for (index, chunk) in chunks.enumerate() {
+    let (chunks, _) = value.as_bytes().as_chunks::<4>();
+    for (index, chunk) in chunks.iter().enumerate() {
         let final_chunk = (index + 1) * 4 == value.len();
         let first = base64_value(chunk[0])?;
         let second = base64_value(chunk[1])?;
@@ -4655,8 +4655,6 @@ fn usize_to_u64(value: usize) -> u64 {
 mod tests {
     #[cfg(feature = "secure-job-log-http")]
     use std::io::Cursor;
-    #[cfg(windows)]
-    use std::os::windows::io::AsHandle as _;
     use std::{
         collections::VecDeque,
         sync::atomic::{AtomicU64, Ordering},
@@ -5640,7 +5638,7 @@ mod tests {
             .expect("GET /user through Windows keyring authentication");
 
         assert_ne!(user.id(), 0);
-        assert!(!user.login().is_empty());
+        assert_ne!(user.login().len(), 0);
     }
 
     #[test]
@@ -5658,7 +5656,7 @@ mod tests {
         assert_eq!(receipt.environment(), request.environment());
         assert_eq!(receipt.name(), request.name());
         let runner = transport.into_runner();
-        assert!(runner.requests.is_empty());
+        assert_eq!(runner.requests.len(), 0);
         assert_eq!(runner.secret_writes.len(), 1);
         let write = &runner.secret_writes[0];
         assert_eq!(write.request, request);
@@ -5704,7 +5702,7 @@ mod tests {
             .expect_err("oversized secret must fail");
 
         assert_eq!(error, TransportError::EnvironmentSecretTooLarge);
-        assert!(transport.into_runner().secret_writes.is_empty());
+        assert_eq!(transport.into_runner().secret_writes.len(), 0);
     }
 
     #[test]
@@ -6280,7 +6278,7 @@ mod tests {
                 "/repos/ShiroKSH/rustferry/actions/permissions"
             );
             assert_eq!(request.jq, Some(ACTIONS_PERMISSIONS_QUERY));
-            assert!(request.fields.is_empty());
+            assert_eq!(request.fields.len(), 0);
         }
 
         for malformed in [
@@ -6420,7 +6418,7 @@ mod tests {
                 .iter()
                 .all(|request| !request.arguments().iter().any(|arg| arg == "--paginate"))
         );
-        assert!(runner.requests[0].fields.is_empty());
+        assert_eq!(runner.requests[0].fields.len(), 0);
         assert_eq!(
             runner.requests[1].fields,
             [

@@ -284,7 +284,7 @@ mod tests {
         let _guard = runtime.enter();
         let error = block_on(probe("file:///private/data", Duration::from_secs(1))).unwrap_err();
         assert!(matches!(error, Error::InvalidInput { .. }));
-        assert!(runtime.probe_requests().is_empty());
+        assert_eq!(runtime.probe_requests().len(), 0);
     }
 
     #[test]

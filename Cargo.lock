@@ -2054,7 +2054,6 @@ dependencies = [
  "cap-std",
  "goblin",
  "hex",
- "libc",
  "plist",
  "rustferry-core",
  "same-file",

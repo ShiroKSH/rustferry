@@ -5704,7 +5704,7 @@ fn complete_submitted_job(
     if terminal.state != JobState::Succeeded {
         let cleanup = cleanup_job_durably(provider, store, local_job_id, job_id, project_binding);
         let mut details = vec![
-            format!("provider=github"),
+            "provider=github".to_owned(),
             format!("job_id={job_id}"),
             format!("state={}", state_name(terminal.state)),
         ];
@@ -12667,8 +12667,8 @@ mod tests {
         assert!(diff.project_path_changed);
         assert!(diff.paths_truncated);
         assert_eq!(diff.added_paths.len(), 128);
-        assert!(diff.modified_paths.is_empty());
-        assert!(diff.removed_paths.is_empty());
+        assert_eq!(diff.modified_paths.len(), 0);
+        assert_eq!(diff.removed_paths.len(), 0);
         let retained = diff
             .added_paths
             .iter()
@@ -12863,7 +12863,7 @@ mod tests {
                 .join("snapshots/current-source-child")
                 .exists()
         );
-        assert!(parent.retry_lineage.child_job_ids.is_empty());
+        assert_eq!(parent.retry_lineage.child_job_ids.len(), 0);
         assert_eq!(store.latest(&parent.local_job_id).unwrap(), parent);
     }
 
@@ -16033,7 +16033,7 @@ mod tests {
             .install(&values)
             .expect_err("read-only session must fail before remote mutation");
         assert_eq!(error.code(), "provider_config_lock_required");
-        assert!(state.borrow().events.is_empty());
+        assert_eq!(state.borrow().events.len(), 0);
         assert!(
             load_config(&config_root)
                 .expect("unsigned config")
@@ -16116,7 +16116,7 @@ mod tests {
             .install(&values)
             .expect_err("confirmation-time project drift must fail");
         assert_eq!(error.code(), "signing_project_state_changed");
-        assert!(state.borrow().events.is_empty());
+        assert_eq!(state.borrow().events.len(), 0);
 
         let (_temporary, mut session, values, state) =
             manual_signing_session(vec![Ok(BTreeSet::new())], Vec::new());

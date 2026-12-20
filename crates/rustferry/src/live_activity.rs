@@ -258,6 +258,6 @@ mod tests {
         update(&id, &serde_json::json!({"home": 1})).unwrap();
         assert_eq!(list_active().unwrap()[0].state["home"], 1);
         end(&id, &serde_json::json!({"home": 2})).unwrap();
-        assert!(list_active().unwrap().is_empty());
+        assert_eq!(list_active().unwrap().len(), 0);
     }
 }

@@ -762,7 +762,7 @@ mod tests {
         let encoded = config.to_pretty_toml().unwrap();
         let decoded = FerryConfig::parse(&encoded).unwrap();
         assert_eq!(decoded, config);
-        assert!(decoded.validate().is_empty());
+        assert_eq!(decoded.validate().len(), 0);
     }
 
     #[test]
@@ -801,6 +801,6 @@ mod tests {
                 .any(|issue| issue.field == "permissions.camera.purpose")
         );
         config.permissions.camera.purpose = Some("Scan a profile photo".to_owned());
-        assert!(config.validate().is_empty());
+        assert_eq!(config.validate().len(), 0);
     }
 }

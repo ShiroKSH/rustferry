@@ -24,7 +24,6 @@ camino.workspace = true
 cap-std.workspace = true
 goblin.workspace = true
 hex.workspace = true
-libc.workspace = true
 plist.workspace = true
 same-file.workspace = true
 schemars.workspace = true

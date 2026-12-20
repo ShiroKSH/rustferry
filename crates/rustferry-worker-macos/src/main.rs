@@ -4049,7 +4049,6 @@ mod tests {
         SigningPrivateKeyReference, SigningReference, SigningTarget, SigningTargetKind,
         SourceArchive, SourceBundleDescriptor,
     };
-    use sha2::Digest as _;
 
     use super::*;
 

@@ -216,8 +216,8 @@ mod windows {
             return false;
         }
         let mut units = [0_u16; 7];
-        for (index, chunk) in name.chunks_exact(2).enumerate() {
-            units[index] = u16::from_ne_bytes([chunk[0], chunk[1]]);
+        for (index, chunk) in name.as_chunks::<2>().0.iter().enumerate() {
+            units[index] = u16::from_ne_bytes(*chunk);
         }
         units[0] == u16::from(b':')
             && units[1] == u16::from(b':')

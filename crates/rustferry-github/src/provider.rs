@@ -18717,11 +18717,12 @@ mod tests {
                 &durable_identity_for_resume(&resume),
             )
             .expect("restore provider owner");
-        assert!(
+        assert_eq!(
             provider
                 .discover_uncheckpointed_git_snapshot_stages()
                 .expect("owned-stage discovery")
-                .is_empty()
+                .len(),
+            0
         );
         assert!(
             provider
@@ -18768,13 +18769,9 @@ mod tests {
             error,
             RemoteBuildError::ProviderFailure { code, .. } if code == "duplicate_job_id"
         ));
-        assert!(
-            provider
-                .publisher
-                .lock()
-                .expect("publisher")
-                .events
-                .is_empty()
+        assert_eq!(
+            provider.publisher.lock().expect("publisher").events.len(),
+            0
         );
         drop(reservation);
     }
@@ -18993,13 +18990,9 @@ mod tests {
             RemoteBuildError::ProviderFailure { code, .. }
                 if code == "snapshot_keepalive_prune_not_terminal"
         ));
-        assert!(
-            provider
-                .publisher
-                .lock()
-                .expect("publisher")
-                .events
-                .is_empty()
+        assert_eq!(
+            provider.publisher.lock().expect("publisher").events.len(),
+            0
         );
     }
 
@@ -19175,13 +19168,9 @@ mod tests {
             RemoteBuildError::ProviderFailure { code, .. }
                 if code == "snapshot_keepalive_prune_not_terminal"
         ));
-        assert!(
-            provider
-                .publisher
-                .lock()
-                .expect("publisher")
-                .events
-                .is_empty()
+        assert_eq!(
+            provider.publisher.lock().expect("publisher").events.len(),
+            0
         );
     }
 
@@ -19226,13 +19215,9 @@ mod tests {
             RemoteBuildError::ProviderFailure { code, .. }
                 if code == "snapshot_exact_retry_parent_releasing"
         ));
-        assert!(
-            provider
-                .publisher
-                .lock()
-                .expect("publisher")
-                .events
-                .is_empty()
+        assert_eq!(
+            provider.publisher.lock().expect("publisher").events.len(),
+            0
         );
 
         for (reconciliation, expected_code) in [
@@ -19376,13 +19361,9 @@ mod tests {
                 if code == "checkpoint_fixture_failed"
         ));
         assert!(requests.lock().expect("transport requests").is_empty());
-        assert!(
-            provider
-                .publisher
-                .lock()
-                .expect("publisher")
-                .events
-                .is_empty()
+        assert_eq!(
+            provider.publisher.lock().expect("publisher").events.len(),
+            0
         );
     }
 
@@ -19841,13 +19822,9 @@ mod tests {
             error,
             RemoteBuildError::ProviderFailure { code, .. } if code == "checkpoint_fixture_failed"
         ));
-        assert!(
-            provider
-                .publisher
-                .lock()
-                .expect("publisher")
-                .events
-                .is_empty()
+        assert_eq!(
+            provider.publisher.lock().expect("publisher").events.len(),
+            0
         );
         provider
             .release_git_snapshot_keepalive_for_prune(&authorization, &CancellationToken::new())
@@ -19914,13 +19891,9 @@ mod tests {
                 if code == "snapshot_consent_changed"
         ));
         assert!(requests.lock().expect("transport requests").is_empty());
-        assert!(
-            provider
-                .publisher
-                .lock()
-                .expect("publisher")
-                .events
-                .is_empty()
+        assert_eq!(
+            provider.publisher.lock().expect("publisher").events.len(),
+            0
         );
     }
 

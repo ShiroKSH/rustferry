@@ -917,7 +917,7 @@ mod tests {
             devices: vec![device.clone()],
             ..DeviceSnapshot::default()
         };
-        assert!(previous.changes_since(&previous).is_empty());
+        assert_eq!(previous.changes_since(&previous).len(), 0);
         let mut changed = device;
         changed.state = DeviceState::Offline;
         let next = DeviceSnapshot {

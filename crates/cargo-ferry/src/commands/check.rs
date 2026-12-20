@@ -447,7 +447,7 @@ mod tests {
             b"not-json\n{\"reason\":\"build-finished\",\"success\":false}\n",
             Utf8Path::new("/workspace"),
         );
-        assert!(diagnostics.is_empty());
+        assert_eq!(diagnostics.len(), 0);
     }
 
     #[test]

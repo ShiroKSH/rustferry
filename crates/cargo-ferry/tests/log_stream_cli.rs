@@ -42,7 +42,7 @@ mod unix {
             .output()
             .expect("run finite fake platform stream");
         assert!(normal.status.success());
-        assert!(normal.stderr.is_empty());
+        assert_eq!(normal.stderr.len(), 0);
         let normal_events = parse_events(&normal.stdout);
         assert!(
             normal_events
@@ -138,7 +138,7 @@ mod unix {
             .expect("streaming stderr")
             .read_to_string(&mut stderr)
             .expect("read streaming stderr");
-        assert!(stderr.is_empty());
+        assert_eq!(stderr, "");
         assert_eq!(
             cancelled_events.last().expect("cancellation terminal")["event"],
             "operation_cancelled"
@@ -212,7 +212,7 @@ mod unix {
             .first()
             .and_then(|event| event["operation_id"].as_str())
             .expect("operation ID");
-        assert!(!operation_id.is_empty());
+        assert_ne!(operation_id, "");
         assert!(
             events
                 .iter()

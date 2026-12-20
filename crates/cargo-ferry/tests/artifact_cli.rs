@@ -202,7 +202,7 @@ fn verify_emits_one_error_object_with_integrity_evidence_when_product_evidence_i
         ],
     );
     assert_eq!(json.status.code(), Some(3));
-    assert!(json.stderr.is_empty());
+    assert_eq!(json.stderr.len(), 0);
     let value = parse_json(&json.stdout);
     assert_eq!(value["status"], "error");
     assert_eq!(value["command"], "artifact-verify");
@@ -225,7 +225,7 @@ fn verify_emits_one_error_object_with_integrity_evidence_when_product_evidence_i
         ]);
         let human = run(&fixture.config, &arguments);
         assert_eq!(human.status.code(), Some(3));
-        assert!(human.stdout.is_empty());
+        assert_eq!(human.stdout.len(), 0);
         let stderr = String::from_utf8(human.stderr).expect("UTF-8 diagnostic");
         assert!(stderr.contains("strict artifact evidence is unavailable"));
         assert!(stderr.contains("integrity is verified"));
@@ -481,7 +481,7 @@ fn run_json(config: &std::path::Path, arguments: &[&str]) -> Value {
         String::from_utf8_lossy(&output.stdout),
         String::from_utf8_lossy(&output.stderr)
     );
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     parse_json(&output.stdout)
 }
 

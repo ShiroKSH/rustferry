@@ -2678,7 +2678,6 @@ fn describe_bound_file(
 mod tests {
     use std::collections::BTreeSet;
     use std::fs;
-    use std::io::Write as _;
     use std::path::Path;
     use std::process::{Command, Stdio};
 
@@ -3294,10 +3293,11 @@ mod tests {
         let empty = tempfile::tempdir().unwrap();
         let empty_root = empty.path().join("private");
         create_private_test_root(&empty_root);
-        assert!(
+        assert_eq!(
             discover_complete_git_snapshot_stages(&empty_root)
                 .unwrap()
-                .is_empty()
+                .len(),
+            0
         );
         assert!(fs::read_dir(&empty_root).unwrap().next().is_none());
 

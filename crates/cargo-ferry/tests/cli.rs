@@ -189,7 +189,7 @@ fn ide_handshake_is_a_direct_deterministic_protocol_document() {
         .expect("run IDE handshake again");
 
     assert!(first.status.success());
-    assert!(first.stderr.is_empty());
+    assert_eq!(first.stderr.len(), 0);
     assert!(!first.stdout.contains(&0x1b));
     assert_eq!(first.stdout, second.stdout);
     assert_eq!(first.stdout.split(|byte| *byte == b'\n').count(), 2);
@@ -254,7 +254,7 @@ fn ide_validate_returns_zero_based_diagnostics_for_unicode_workspace() {
         .expect("run IDE validation");
 
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let document: Value = serde_json::from_slice(&output.stdout).expect("valid validation JSON");
     assert_eq!(document["protocol_version"], 1);
     assert_eq!(document["valid"], false);
@@ -290,7 +290,7 @@ fn ide_validate_uses_unsaved_manifest_stdin_without_writing_it_to_disk() {
         .expect("validate unsaved IDE source");
 
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let document: Value = serde_json::from_slice(&output.stdout).expect("validation response");
     assert_eq!(document["valid"], false);
     assert_eq!(
@@ -317,7 +317,7 @@ fn ide_validate_rejects_oversized_or_non_utf8_manifest_stdin() {
         .output()
         .expect("reject oversized IDE source");
     assert_eq!(oversized.status.code(), Some(2));
-    assert!(oversized.stderr.is_empty());
+    assert_eq!(oversized.stderr.len(), 0);
     let oversized: Value = serde_json::from_slice(&oversized.stdout).expect("bounded error");
     assert_eq!(oversized["error"]["code"], "ide_manifest_input_too_large");
     assert_eq!(oversized["error"]["details"][0], "limit_bytes=1048576");
@@ -330,7 +330,7 @@ fn ide_validate_rejects_oversized_or_non_utf8_manifest_stdin() {
         .output()
         .expect("reject non-UTF-8 IDE source");
     assert_eq!(invalid_utf8.status.code(), Some(2));
-    assert!(invalid_utf8.stderr.is_empty());
+    assert_eq!(invalid_utf8.stderr.len(), 0);
     let invalid_utf8: Value = serde_json::from_slice(&invalid_utf8.stdout).expect("UTF-8 error");
     assert_eq!(
         invalid_utf8["error"]["code"],
@@ -357,7 +357,7 @@ fn ide_stream_closes_failed_operation_without_partial_json() {
         .expect("run failed IDE build");
 
     assert_eq!(output.status.code(), Some(2));
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     assert!(output.stdout.ends_with(b"\n"));
     let events = output
         .stdout
@@ -498,7 +498,7 @@ fn ide_logs_stream_incrementally_until_ctrl_c_then_emits_only_cancellation_termi
         .expect("streaming stderr")
         .read_to_string(&mut stderr)
         .expect("read streaming stderr");
-    assert!(stderr.is_empty());
+    assert_eq!(stderr, "");
     assert_eq!(
         events.last().expect("terminal event")["event"],
         "operation_cancelled"
@@ -568,7 +568,7 @@ exit 101
         .expect("run IDE Rust check with compiler failure");
 
     assert_eq!(output.status.code(), Some(4));
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let events = output
         .stdout
         .split(|byte| *byte == b'\n')
@@ -759,7 +759,7 @@ exit 101
         .expect("run IDE build with compiler failure");
 
     assert_eq!(output.status.code(), Some(4));
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let events = output
         .stdout
         .split(|byte| *byte == b'\n')
@@ -817,7 +817,7 @@ fn devices_json_stream_emits_protocol_v1_ndjson() {
         .expect("run device discovery");
 
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     assert!(output.stdout.ends_with(b"\n"));
     let lines = output
         .stdout
@@ -839,7 +839,7 @@ fn json_stream_is_rejected_for_non_protocol_commands() {
         .expect("run invalid stream request");
 
     assert_eq!(output.status.code(), Some(2));
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let document: Value = serde_json::from_slice(&output.stdout).expect("structured error");
     assert_eq!(document["status"], "error");
     assert_eq!(document["error"]["code"], "invalid_arguments");
@@ -870,7 +870,7 @@ fn ide_physical_install_requires_an_explicit_team_without_fake_success() {
         .expect("run physical IDE install");
 
     assert_eq!(output.status.code(), Some(3));
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     assert!(output.stdout.ends_with(b"\n"));
     let events = output
         .stdout
@@ -924,7 +924,7 @@ fn ide_physical_build_dry_run_uses_the_official_signing_plan() {
         String::from_utf8_lossy(&output.stdout),
         String::from_utf8_lossy(&output.stderr)
     );
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let events = output
         .stdout
         .split(|byte| *byte == b'\n')
@@ -1002,7 +1002,7 @@ fn manual_signing_setup_help_has_exact_inputs_and_no_password_value_option() {
         .expect("show manual signing setup help");
 
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let help = String::from_utf8(output.stdout).expect("UTF-8 help");
     let normalized_help = help.split_whitespace().collect::<Vec<_>>().join(" ");
     assert!(normalized_help.contains(
@@ -1040,7 +1040,7 @@ fn json_manual_signing_requires_confirmation_before_reading_assets() {
         .expect("run manual signing setup");
 
     assert_eq!(output.status.code(), Some(4));
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let document: Value = serde_json::from_slice(&output.stdout).expect("valid JSON output");
     assert_eq!(document["error"]["code"], "signing_confirmation_required");
     assert!(
@@ -1081,7 +1081,7 @@ fn verbose_conflicts_with_json_and_emits_a_json_argument_error() {
         .expect("run cargo-ferry");
 
     assert_eq!(output.status.code(), Some(2));
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     assert!(!output.stdout.contains(&0x1b));
     let document: Value = serde_json::from_slice(&output.stdout).expect("valid JSON output");
     assert_eq!(document["status"], "error");
@@ -1270,7 +1270,7 @@ fn assets_check_accepts_generated_release_sources() {
         .expect("check generated assets");
 
     assert!(output.status.success());
-    assert!(output.stderr.is_empty());
+    assert_eq!(output.stderr.len(), 0);
     let document: Value = serde_json::from_slice(&output.stdout).expect("asset check JSON");
     assert_eq!(document["status"], "ok");
     assert_eq!(document["data"]["release_ready"], true);
