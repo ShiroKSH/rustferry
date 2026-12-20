@@ -1,7 +1,7 @@
 # VSIX packaging
 
-The extension source is under `editors/vscode`. It uses a pinned local
-`@vscode/vsce` dependency and never requires a globally installed packager.
+Use Node.js 24 for the build and packaging commands in `editors/vscode`.
+The project pins the local `@vscode/vsce` packager in `package.json`.
 
 ## Build and inspect
 

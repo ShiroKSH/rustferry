@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [0.1.2] - Unreleased
 
+- Update the VS Code packager to remove vulnerable versions of glob, minimatch and css-what from the development dependencies.
+
 ## [0.1.1] - 2026-12-20
 
 RustFerry 0.1.1 is the first stable CLI release. It requires Rust 1.92 or newer. Install it with `cargo install cargo-ferry --locked` or pin this release with `cargo install cargo-ferry --version 0.1.1 --locked`.
