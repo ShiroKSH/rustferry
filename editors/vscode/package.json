@@ -2,7 +2,7 @@
   "name": "rustferry-vscode",
   "displayName": "RustFerry for VS Code",
   "description": "Build, run, and ship RustFerry Android and iOS apps from Visual Studio Code.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "ShiroKSH",
   "license": "MIT",
   "icon": "media/rustferry-icon.png",

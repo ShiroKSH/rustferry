@@ -958,7 +958,10 @@ fn help_and_version_are_successful_control_flow() {
         .args(["ferry", "--version"])
         .assert()
         .success()
-        .stdout(predicate::str::contains("cargo ferry 0.1.0"));
+        .stdout(predicate::str::contains(concat!(
+            "cargo ferry ",
+            env!("CARGO_PKG_VERSION")
+        )));
 }
 
 #[test]

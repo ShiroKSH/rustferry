@@ -12,20 +12,20 @@ Create the public release only after:
 Create and push an annotated tag from the verified `master` commit:
 
 ```console
-git tag -a v0.1.0 -m "RustFerry 0.1.0"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "RustFerry 0.1.1"
+git push origin refs/tags/v0.1.1
 ```
 
-Use the assembly's `RELEASE_NOTES.md`, which is generated from the complete `0.1.0` changelog section and records the exact source revision. Confirm it includes the crates.io package list, `cargo install cargo-ferry --locked`, Rust 1.92 minimum, artifact-validated platform scenarios, still-unvalidated runtime/device scenarios, and the **Slint licensing and attribution** section with the official `#MadeWithSlint` badge. Do not redraw, recolor, or replace the badge. Then create the GitHub release as a pre-release:
+Use the assembly's `RELEASE_NOTES.md`, which includes the complete `0.1.1` changelog section and the exact source revision. Check the crates.io package list, `cargo install cargo-ferry --locked`, Rust 1.92 minimum, platform evidence, runtime limitations and Slint licensing and attribution section. Keep the official `#MadeWithSlint` badge unchanged. Publish the stable release with the following command.
 
 ```console
-gh release create v0.1.0 \
+gh release create v0.1.1 \
   --verify-tag \
-  --prerelease \
-  --title "RustFerry 0.1.0" \
+  --latest \
+  --title "RustFerry 0.1.1" \
   --notes-file RELEASE_NOTES.md
 ```
 
 Do not attach incidental local artifacts. Attach an Android artifact only when it is an intentional reproducible release asset, its package/signature/alignment/ABI have been verified, and it contains no private signing material.
 
-After creation, verify that the tag and release target the intended `master` commit, the release is marked pre-release, and the published notes contain the complete changelog content and required installation/licensing context.
+After creation, verify that the tag and release target the intended `master` commit, GitHub lists the release as the latest stable version, and the published notes include the complete changelog section, installation instructions and licensing details.

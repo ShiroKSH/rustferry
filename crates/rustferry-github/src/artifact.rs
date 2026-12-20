@@ -3730,7 +3730,12 @@ mod tests {
         }
         for index in 0..source.len() {
             let mut entry = source.by_index(index).unwrap();
-            let relative = entry.name().strip_prefix("Payload/").unwrap().to_owned();
+            let relative = entry
+                .name()
+                .unwrap()
+                .strip_prefix("Payload/")
+                .unwrap()
+                .to_owned();
             let options = SimpleFileOptions::default()
                 .compression_method(CompressionMethod::Stored)
                 .unix_permissions(entry.unix_mode().unwrap_or(0o644) & 0o777);

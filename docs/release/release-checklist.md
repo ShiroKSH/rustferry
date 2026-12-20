@@ -84,9 +84,9 @@ No step below implies that a release or registry publication has occurred.
       token argument.
 - [ ] Verify Marketplace version and install the public extension into an
       isolated VS Code profile.
-- [ ] Create and push annotated tag `v0.1.0` from the verified `master` commit.
-- [ ] Create GitHub Release `RustFerry 0.1.0` as a pre-release with manually reviewed notes covering packages, installation, Rust 1.92, validation limits, and Slint licensing.
-- [ ] Verify the tag target, pre-release flag, notes, links, and any intentional assets.
+- [ ] Create and push annotated tag `v0.1.1` from the verified `master` commit.
+- [ ] Publish `RustFerry 0.1.1` as the latest stable GitHub release with reviewed notes covering packages, installation, Rust 1.92, validation limits and Slint licensing.
+- [ ] Verify the tag target, stable release status, notes, links and any intentional assets.
 - [ ] Create the next patch `Unreleased` changelog section and commit release
       closeout.
 - [ ] Track migration from the temporary global Marketplace PAT to Microsoft

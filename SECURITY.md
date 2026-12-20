@@ -2,13 +2,13 @@
 
 ## Supported versions
 
-RustFerry is pre-release. Security fixes currently target the latest repository revision; no released version is declared supported yet.
+Security fixes target the latest repository revision. Install the latest stable patch with `cargo install cargo-ferry --locked`.
 
 ## Reporting a vulnerability
 
 Prefer a private GitHub security advisory for vulnerabilities involving path traversal, archive handling, command execution, signing material, generated code, FFI, or credential disclosure. If private reporting is unavailable, open a minimal issue requesting a private contact channel; do not include exploit details, keys, tokens, passwords, or private project data in a public issue.
 
-Include the affected revision, host platform, smallest reproduction, impact, and whether signing material or an untrusted project is involved. Maintainers will acknowledge and triage reports as project availability permits; no response-time SLA is promised before the first release.
+Include the affected revision, host platform, smallest reproduction, impact, and whether signing material or an untrusted project is involved. Maintainers will acknowledge and triage reports as project availability permits.
 
 ## Security boundaries
 

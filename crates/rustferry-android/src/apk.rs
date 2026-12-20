@@ -228,8 +228,7 @@ pub fn validate_apk_archive(
             path: apk.to_owned(),
             message: error.to_string(),
         })?;
-        let name = entry.name().to_owned();
-        validate_archive_name(apk, &name)?;
+        let name = validated_archive_name(apk, &entry)?;
         if !seen.insert(name.clone()) {
             return Err(AndroidError::InvalidArtifact {
                 path: apk.to_owned(),
@@ -952,21 +951,29 @@ fn archive_entry_names(apk: &Utf8Path) -> Result<BTreeSet<String>, AndroidError>
             path: apk.to_owned(),
             message: error.to_string(),
         })?;
-        validate_archive_name(apk, entry.name())?;
-        if !names.insert(entry.name().to_owned()) {
+        let name = validated_archive_name(apk, &entry)?;
+        if !names.insert(name.clone()) {
             return Err(AndroidError::InvalidArtifact {
                 path: apk.to_owned(),
-                reason: format!("AAPT2 produced duplicate ZIP entry `{}`", entry.name()),
+                reason: format!("AAPT2 produced duplicate ZIP entry `{name}`"),
             });
         }
     }
     Ok(names)
 }
 
-fn validate_archive_name(apk: &Utf8Path, name: &str) -> Result<(), AndroidError> {
+fn validated_archive_name<R: Read>(
+    apk: &Utf8Path,
+    entry: &zip::read::ZipFile<'_, R>,
+) -> Result<String, AndroidError> {
+    let name = entry.name().map_err(|error| AndroidError::Zip {
+        path: apk.to_owned(),
+        message: error.to_string(),
+    })?;
     if name.is_empty()
         || name.starts_with('/')
         || name.contains('\\')
+        || name.chars().any(char::is_control)
         || name
             .split('/')
             .any(|segment| segment == ".." || segment == ".")
@@ -976,7 +983,7 @@ fn validate_archive_name(apk: &Utf8Path, name: &str) -> Result<(), AndroidError>
             reason: format!("unsafe ZIP entry name `{name}`"),
         });
     }
-    Ok(())
+    Ok(name.into_owned())
 }
 
 fn validate_dex_header(path: &Utf8Path) -> Result<(), AndroidError> {
@@ -1093,6 +1100,25 @@ mod tests {
             zip.write_all(contents).unwrap();
         }
         zip.finish().unwrap();
+    }
+
+    #[test]
+    fn archive_names_preserve_unicode_and_reject_unsafe_paths() {
+        let temp = TempDir::new().unwrap();
+        let apk = Utf8Path::from_path(temp.path()).unwrap().join("app.apk");
+        for name in ["assets/café.txt", "assets/../file", "assets/bad\nname"] {
+            let mut writer = ZipWriter::new(File::create(&apk).unwrap());
+            writer
+                .start_file(name, SimpleFileOptions::default())
+                .unwrap();
+            writer.finish().unwrap();
+            let names = archive_entry_names(&apk);
+            if name == "assets/café.txt" {
+                assert!(names.unwrap().contains(name));
+            } else {
+                assert!(matches!(names, Err(AndroidError::InvalidArtifact { .. })));
+            }
+        }
     }
 
     #[test]
