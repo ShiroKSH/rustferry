@@ -2,7 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.1.3] - Unreleased
+## [0.1.3] - 2026-12-20
+
+RustFerry 0.1.3 removes four legacy mobile workflows from the public repository. Existing projects keep their generated GitHub workflows. Install with Rust 1.92 or newer using `cargo install cargo-ferry --version 0.1.3 --locked`.
+
+### Changes
+
+- Remove the public iPhone signing job and the Linux and Windows acceptance jobs that loaded SSH keys and changed Git push settings.
+- Retire the Android beta build triggered by a pull request branch name. The read-only platform workflow continues to verify Android APKs and iOS Simulator bundles.
+- Add regression tests for checkout revisions, secret access, SSH agent use and workflow permissions in public builds.
+
+### Packages on crates.io
+
+The CLI and runtime are [`cargo-ferry`](https://crates.io/crates/cargo-ferry/0.1.3) and [`rustferry`](https://crates.io/crates/rustferry/0.1.3). The matching libraries are [`rustferry-core`](https://crates.io/crates/rustferry-core/0.1.3), [`rustferry-codegen`](https://crates.io/crates/rustferry-codegen/0.1.3), [`rustferry-android`](https://crates.io/crates/rustferry-android/0.1.3), [`rustferry-apple`](https://crates.io/crates/rustferry-apple/0.1.3), [`rustferry-remote`](https://crates.io/crates/rustferry-remote/0.1.3), [`rustferry-github`](https://crates.io/crates/rustferry-github/0.1.3), and [`rustferry-ssh`](https://crates.io/crates/rustferry-ssh/0.1.3).
+
+### Platform coverage
+
+Artifact checks cover a signed and aligned arm64 Android APK and iOS Simulator app and extension bundles. Earlier device testing covered one Calculator APK on Android. Android emulator, iOS Simulator and physical iPhone runtime, general device deployment, and a development-signed remote IPA remain unverified.
+
+### Slint licensing and attribution
+
+[![Made with Slint](https://slint.dev/logo/MadeWithSlint-logo-light.svg)](https://slint.dev/)
+
+The default UI uses Slint. Publishers using its Royalty-Free License must provide the AboutSlint widget in an accessible About dialog or splash screen, or display the official badge on a public application or download page. GPLv3 and commercial licensing are also available. See [Slint licensing](https://slint.dev/pricing.html).
 
 ## [0.1.2] - 2026-12-20
 

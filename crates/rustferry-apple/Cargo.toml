@@ -27,9 +27,9 @@ include = [
 camino.workspace = true
 hex.workspace = true
 openssl.workspace = true
-rustferry-codegen = { version = "=0.1.2", path = "../rustferry-codegen" }
-rustferry-core = { version = "=0.1.2", path = "../rustferry-core" }
-rustferry-remote = { version = "=0.1.2", path = "../rustferry-remote" }
+rustferry-codegen = { version = "=0.1.3", path = "../rustferry-codegen" }
+rustferry-core = { version = "=0.1.3", path = "../rustferry-core" }
+rustferry-remote = { version = "=0.1.3", path = "../rustferry-remote" }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

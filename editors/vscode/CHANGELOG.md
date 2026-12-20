@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Align the extension and its test project with the RustFerry 0.1.3 CLI. Extension behavior is unchanged.
+
 ## 0.1.2
 
 - Update the VSIX packager and its development dependencies to address five security advisories. The extension still supports VS Code 1.100.
