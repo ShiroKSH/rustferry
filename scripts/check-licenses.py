@@ -57,25 +57,18 @@ REVIEWED_LICENSE_EXPRESSIONS = frozenset(
 )
 NPM_REVIEWED_LICENSE_EXPRESSIONS = frozenset(
     {
-        "(BSD-2-Clause OR MIT OR Apache-2.0)",
         "(MIT AND Zlib)",
-        "(MIT OR CC0-1.0)",
         "(MIT OR GPL-3.0-or-later)",
-        "(MIT OR WTFPL)",
         "0BSD",
         "Apache-2.0",
         "Artistic-2.0",
         "BSD-2-Clause",
         "BSD-3-Clause",
         "BlueOak-1.0.0",
-        "CC-BY-3.0",
-        "CC0-1.0",
         "ISC",
         "MIT",
         "MPL-2.0",
-        "Python-2.0",
         "SEE LICENSE IN LICENSE.txt",
-        "WTFPL",
     }
 )
 CARGO_INVENTORY = ROOT / "LICENSES" / "cargo-dependencies.json"

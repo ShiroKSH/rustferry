@@ -1,6 +1,8 @@
 # VS Code extension development
 
-The extension source is `editors/vscode/`. It targets Node 20 and VS Code 1.100, bundles production code with esbuild, and keeps mobile build logic in `cargo-ferry`.
+Use Node.js 24 to build and package the extension in `editors/vscode/`, as CI does. The esbuild bundle still targets Node.js 20 and VS Code 1.100. Mobile builds run through `cargo-ferry`.
+
+The `minimatch` override applies only to `@vscode/vsce` 4.1.1, which requests the vulnerable 10.x series. When updating the packager, check `npm ls minimatch` and `npm audit` before removing the override.
 
 ```console
 cargo build --locked -p cargo-ferry
