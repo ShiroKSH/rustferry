@@ -12,8 +12,8 @@
   <a href="https://github.com/ShiroKSH/rustferry/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ShiroKSH/rustferry/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/ShiroKSH/rustferry/actions/workflows/platform-artifacts.yml"><img alt="Platform artifacts" src="https://github.com/ShiroKSH/rustferry/actions/workflows/platform-artifacts.yml/badge.svg"></a>
   <a href="https://github.com/ShiroKSH/rustferry/actions/workflows/vscode-extension.yml"><img alt="VS Code extension" src="https://github.com/ShiroKSH/rustferry/actions/workflows/vscode-extension.yml/badge.svg"></a>
-  <a href="https://crates.io/crates/cargo-ferry/0.1.2"><img alt="cargo-ferry on crates.io" src="https://img.shields.io/crates/v/cargo-ferry?logo=rust"></a>
-  <a href="https://github.com/ShiroKSH/rustferry/releases/tag/v0.1.2"><img alt="GitHub release" src="https://img.shields.io/github/v/release/ShiroKSH/rustferry?label=release"></a>
+  <a href="https://crates.io/crates/cargo-ferry/0.1.3"><img alt="cargo-ferry on crates.io" src="https://img.shields.io/crates/v/cargo-ferry?logo=rust"></a>
+  <a href="https://github.com/ShiroKSH/rustferry/releases/tag/v0.1.3"><img alt="GitHub release" src="https://img.shields.io/github/v/release/ShiroKSH/rustferry?label=release"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=ShiroKSH.rustferry-vscode"><img alt="RustFerry for VS Code 0.1.0 on Marketplace" src="https://img.shields.io/badge/VS%20Marketplace-0.1.0-0078D4?logo=visualstudiocode&amp;logoColor=white"></a>
   <a href="#license"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-2f7d73"></a>
   <a href="https://www.rust-lang.org/tools/install"><img alt="Rust 1.92 or newer" src="https://img.shields.io/badge/rust-1.92%2B-cb5a31?logo=rust"></a>
@@ -21,7 +21,7 @@
 
 RustFerry is a Rust-first mobile toolchain for shipping Android and iOS apps from an ordinary Cargo project. Application code and assets stay in Rust; disposable platform hosts are generated under `target/ferry/` while `cargo ferry` handles builds, devices, deployment, logs, CI, signing, and remote macOS builds.
 
-Install [RustFerry 0.1.2 from crates.io](https://crates.io/crates/cargo-ferry/0.1.2) and see the [release notes](https://github.com/ShiroKSH/rustferry/releases/tag/v0.1.2) for the VS Code packaging changes.
+Install [RustFerry 0.1.3 from crates.io](https://crates.io/crates/cargo-ferry/0.1.3) and see the [release notes](https://github.com/ShiroKSH/rustferry/releases/tag/v0.1.3) for the changes to public CI.
 
 > [!IMPORTANT]
 > CI and retained evidence validate host tests, generated projects, a signed/aligned arm64 Android APK, iOS Simulator `.app`/`.appex` artifacts, and an unsigned physical-iPhone XCArchive built on a remote macOS worker. One Calculator APK built on Windows was launched and exercised on a physical Android device. Emulator, iOS Simulator, physical-iPhone runtime, generalized device install/run/log workflows, and a development-signed remote IPA remain unvalidated. An API or generated bridge is not, by itself, runtime evidence.
@@ -31,7 +31,7 @@ Install [RustFerry 0.1.2 from crates.io](https://crates.io/crates/cargo-ferry/0.
 Install the published CLI from crates.io. Rust 1.92 or newer is required.
 
 ```console
-cargo install cargo-ferry --version 0.1.2 --locked
+cargo install cargo-ferry --version 0.1.3 --locked
 cargo ferry new weather --id com.example.weather
 cd weather
 cargo ferry doctor --all
@@ -137,19 +137,19 @@ code --install-extension dist/rustferry-vscode.vsix
 
 ## Workspace crates
 
-RustFerry 0.1.2 uses the same version for all nine crates.
+RustFerry 0.1.3 uses the same version for all nine crates.
 
 | Crate | Purpose |
 | --- | --- |
-| [`cargo-ferry`](https://crates.io/crates/cargo-ferry/0.1.2) | User-facing Cargo subcommand |
-| [`rustferry`](https://crates.io/crates/rustferry/0.1.2) | Application runtime API |
-| [`rustferry-core`](https://crates.io/crates/rustferry-core/0.1.2) | Configuration, validation, naming, assets, and shared primitives |
-| [`rustferry-codegen`](https://crates.io/crates/rustferry-codegen/0.1.2) | Project, capability, host, and asset generation |
-| [`rustferry-android`](https://crates.io/crates/rustferry-android/0.1.2) | Direct no-Gradle Android packaging backend |
-| [`rustferry-apple`](https://crates.io/crates/rustferry-apple/0.1.2) | Generated Apple host and artifact backend |
-| [`rustferry-remote`](https://crates.io/crates/rustferry-remote/0.1.2) | Versioned remote-build contracts |
-| [`rustferry-github`](https://crates.io/crates/rustferry-github/0.1.2) | GitHub Actions provider |
-| [`rustferry-ssh`](https://crates.io/crates/rustferry-ssh/0.1.2) | Pinned OpenSSH transport |
+| [`cargo-ferry`](https://crates.io/crates/cargo-ferry/0.1.3) | User-facing Cargo subcommand |
+| [`rustferry`](https://crates.io/crates/rustferry/0.1.3) | Application runtime API |
+| [`rustferry-core`](https://crates.io/crates/rustferry-core/0.1.3) | Configuration, validation, naming, assets, and shared primitives |
+| [`rustferry-codegen`](https://crates.io/crates/rustferry-codegen/0.1.3) | Project, capability, host, and asset generation |
+| [`rustferry-android`](https://crates.io/crates/rustferry-android/0.1.3) | Direct no-Gradle Android packaging backend |
+| [`rustferry-apple`](https://crates.io/crates/rustferry-apple/0.1.3) | Generated Apple host and artifact backend |
+| [`rustferry-remote`](https://crates.io/crates/rustferry-remote/0.1.3) | Versioned remote-build contracts |
+| [`rustferry-github`](https://crates.io/crates/rustferry-github/0.1.3) | GitHub Actions provider |
+| [`rustferry-ssh`](https://crates.io/crates/rustferry-ssh/0.1.3) | Pinned OpenSSH transport |
 | `rustferry-worker-macos` | Non-publishable trusted macOS worker |
 
 `rustferry-worker-macos` is intentionally workspace-only and is not published to crates.io.
