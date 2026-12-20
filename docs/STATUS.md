@@ -1,6 +1,8 @@
 # Implementation status
 
-Last updated: 2026-08-13
+Last updated: 2026-12-20
+
+The [platform workflow](https://github.com/ShiroKSH/rustferry/blob/master/.github/workflows/platform-artifacts.yml) builds Android APKs and iOS Simulator bundles with read-only repository access. RustFerry 0.1.3 retires the one-off Android beta and remote iPhone acceptance workflows from this repository. The Linux and Windows clients no longer load SSH keys in public CI. The iPhone results below describe earlier runs. Projects that use `cargo ferry remote setup github` still generate their own workflow.
 
 Source and documentation now use RustFerry. [Platform artifacts run 30719811812](https://github.com/ShiroKSH/rustferry/actions/runs/30719811812) at commit `8ed0192` produced and inspected current RustFerry-named Android and iOS artifacts. Exact pre-rename `cargo-pocket`/`Pocket*` paths, identifiers, symbols, and hashes remain below as historical evidence.
 

@@ -29,10 +29,10 @@ jobs:
         with:
           toolchain: stable
           components: clippy, rustfmt
-      - name: Install Linux UI prerequisites
+      - name: Install Linux UI and workflow test prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends libfontconfig1-dev
+          sudo apt-get install --yes --no-install-recommends libfontconfig1-dev python3-yaml
       - uses: Swatinem/rust-cache@258712b0b7b1ddf8bddc9fc3b0faca682b2736c3 # v2
         with:
           cache-bin: "false"
@@ -40,8 +40,8 @@ jobs:
         run: python3 scripts/check-licenses.py
       - name: Release contract
         run: python3 scripts/check-release-contract.py
-      - name: Release archive guard tests
-        run: python3 -B -m unittest discover -s scripts/tests -p 'test_*.py'
+      - name: Release and workflow guard tests
+        run: /usr/bin/python3 -B -m unittest discover -s scripts/tests -p 'test_*.py'
       - name: Formatting
         run: cargo fmt --all -- --check
       - name: Clippy
