@@ -11,6 +11,7 @@ RustFerry 0.1.1 is the first stable CLI release. It requires Rust 1.92 or newer.
 - Update the locked dependencies for the CLI and all seven examples to address RustSec advisories and remove yanked versions.
 - Use zip 9 for Android and iOS archives. Propagate file name decoding errors and reject control characters in APK entry names.
 - Preserve Unix permissions when writing source bundles on Windows so that a bundle can pass verification on any supported host.
+- Support the UCRT64 layout in Git for Windows 2.56 while retaining support for older MinGW64 installations.
 - Update the VS Code test and lint tools and their locked dependencies.
 - Sharpen the project, package, documentation, and VS Code descriptions and discovery metadata.
 

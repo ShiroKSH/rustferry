@@ -197,6 +197,21 @@ mod windows {
         }
     }
 
+    fn git_runtime_directory(root: &Path) -> Result<RetainedToolDirectory, GitProcessPolicyError> {
+        // Git for Windows 2.56 moved to ucrt64 but can still ship a mingw64 GCM shim.
+        let modern = root.join("ucrt64");
+        let path = match fs::symlink_metadata(&modern) {
+            Ok(_) => modern,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => root.join("mingw64"),
+            Err(_) => return Err(GitProcessPolicyError::InvalidToolLayout),
+        };
+        let directory = RetainedToolDirectory::open(&path)?;
+        if directory.path != path {
+            return Err(GitProcessPolicyError::InvalidToolLayout);
+        }
+        Ok(directory)
+    }
+
     /// Canonical Git-for-Windows, GCM, and operating-system OpenSSH installation.
     ///
     /// Construction accepts only the standard Git-for-Windows `cmd/git.exe` layout. Every
@@ -207,6 +222,7 @@ mod windows {
     pub struct WindowsGitToolchain {
         git_root: RetainedToolDirectory,
         git_cmd_directory: RetainedToolDirectory,
+        git_runtime_directory: RetainedToolDirectory,
         git_bin_directory: RetainedToolDirectory,
         git_exec_directory: RetainedToolDirectory,
         git_usr_bin_directory: RetainedToolDirectory,
@@ -259,10 +275,11 @@ mod windows {
             }
             let git_root = RetainedToolDirectory::open(git_root_path)?;
             let git_cmd_directory = RetainedToolDirectory::open(git_cmd_path)?;
+            let git_runtime_directory = git_runtime_directory(&git_root.path)?;
             let git_bin_directory =
-                RetainedToolDirectory::open(&git_root.path.join("mingw64/bin"))?;
+                RetainedToolDirectory::open(&git_runtime_directory.path.join("bin"))?;
             let git_exec_directory =
-                RetainedToolDirectory::open(&git_root.path.join("mingw64/libexec/git-core"))?;
+                RetainedToolDirectory::open(&git_runtime_directory.path.join("libexec/git-core"))?;
             let git_usr_bin_directory =
                 RetainedToolDirectory::open(&git_root.path.join("usr/bin"))?;
             // `cmd/git.exe` launches the mingw runtime, and GCM may itself run `git config`.
@@ -311,6 +328,7 @@ mod windows {
             let toolchain = Self {
                 git_root,
                 git_cmd_directory,
+                git_runtime_directory,
                 git_bin_directory,
                 git_exec_directory,
                 git_usr_bin_directory,
@@ -381,6 +399,7 @@ mod windows {
             for directory in [
                 &self.git_root,
                 &self.git_cmd_directory,
+                &self.git_runtime_directory,
                 &self.git_bin_directory,
                 &self.git_exec_directory,
                 &self.git_usr_bin_directory,
@@ -876,6 +895,29 @@ mod windows {
         fn installed_git() -> Option<PathBuf> {
             let path = PathBuf::from(r"C:\Program Files\Git\cmd\git.exe");
             path.is_file().then_some(path)
+        }
+
+        #[test]
+        fn git_runtime_selection_prefers_ucrt64_over_the_legacy_shim() {
+            let fixture = tempfile::tempdir().unwrap();
+            let root = fs::canonicalize(fixture.path()).unwrap();
+            assert!(git_runtime_directory(&root).is_err());
+            fs::create_dir(root.join("mingw64")).unwrap();
+            let legacy = git_runtime_directory(&root).unwrap();
+            assert_eq!(legacy.path, root.join("mingw64"));
+            fs::create_dir(root.join("ucrt64")).unwrap();
+            let current = git_runtime_directory(&root).unwrap();
+            assert_eq!(current.path, root.join("ucrt64"));
+            current.verify().unwrap();
+        }
+
+        #[test]
+        fn malformed_ucrt64_does_not_fall_back_to_mingw64() {
+            let fixture = tempfile::tempdir().unwrap();
+            let root = fs::canonicalize(fixture.path()).unwrap();
+            fs::create_dir(root.join("mingw64")).unwrap();
+            fs::write(root.join("ucrt64"), b"invalid").unwrap();
+            assert!(git_runtime_directory(&root).is_err());
         }
 
         #[test]
