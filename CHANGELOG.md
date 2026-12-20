@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.4] - Unreleased
+
 ## [0.1.3] - 2026-12-20
 
 RustFerry 0.1.3 removes four legacy mobile workflows from the public repository. Existing projects keep their generated GitHub workflows. Install with Rust 1.92 or newer using `cargo install cargo-ferry --version 0.1.3 --locked`.
