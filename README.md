@@ -17,6 +17,7 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=ShiroKSH.rustferry-vscode"><img alt="RustFerry for VS Code 0.1.0 on Marketplace" src="https://img.shields.io/badge/VS%20Marketplace-0.1.0-0078D4?logo=visualstudiocode&amp;logoColor=white"></a>
   <a href="#license"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-2f7d73"></a>
   <a href="https://www.rust-lang.org/tools/install"><img alt="Rust 1.92 or newer" src="https://img.shields.io/badge/rust-1.92%2B-cb5a31?logo=rust"></a>
+  <a href="https://rustyard.store/apps/rustferry/"><img src="https://rustyard.store/badge.svg" alt="Listed on Rustyard"></a>
 </p>
 
 RustFerry is a Rust-first mobile toolchain for shipping Android and iOS apps from an ordinary Cargo project. Application code and assets stay in Rust; disposable platform hosts are generated under `target/ferry/` while `cargo ferry` handles builds, devices, deployment, logs, CI, signing, and remote macOS builds.
