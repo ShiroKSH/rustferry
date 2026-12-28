@@ -434,15 +434,14 @@ jobs:
           jq -e '.status == "ok" and .data.validated == true' "$result" > /dev/null
           echo "result=$result" >> "$GITHUB_OUTPUT"
           echo "log=$sanitized_log" >> "$GITHUB_OUTPUT"
-      - name: Inspect and diagnose APK
+      - name: Prepare APK diagnostics
         if: steps.gate.outputs.run == 'true'
-        id: diagnostics
+        id: apk
         shell: bash
         run: |
           set -euo pipefail
           project="${{ steps.starter.outputs.project }}"
           result="${{ steps.build.outputs.result }}"
-          doctor_result="${{ steps.doctor.outputs.result }}"
           apk="$(jq -er '.data.artifact' "$result")"
           case "$apk" in
             "$project"/target/ferry/*) ;;
@@ -463,6 +462,7 @@ jobs:
             echo 'apk_created=true'
             echo "apk_name=$apk_name"
             echo "apk_size=$apk_size"
+            echo "apk_sha_before=$apk_sha_before"
             echo "apk_sha256=$apk_sha_before"
           } >> "$GITHUB_OUTPUT"
           sanitizer="$RUNNER_TEMP/sanitize-android-diagnostic.py"
@@ -517,6 +517,51 @@ jobs:
             > "$signature"
           grep -E '^Verified using v2 scheme .*: true$' "$signature"
           grep -E '^Verified using v3 scheme .*: true$' "$signature"
+          badging="$RUNNER_TEMP/apk-badging.txt"
+          "$build_tools/aapt2" dump badging "$apk" > "$badging"
+          package="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" "$badging")"
+          version_code="$(sed -n "s/^package:.* versionCode='\([^']*\)'.*/\1/p" "$badging")"
+          version_name="$(sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p" "$badging")"
+          min_sdk="$(sed -n "s/^sdkVersion:'\([^']*\)'.*/\1/p" "$badging")"
+          target_sdk="$(sed -n "s/^targetSdkVersion:'\([^']*\)'.*/\1/p" "$badging")"
+          launcher="$(sed -n \
+            "s/^launchable-activity: name='\([^']*\)'.*/\1/p" "$badging")"
+          test "$package" = 'org.rustferry.ubuntuacceptance'
+          test "$min_sdk" = '26'
+          test "$target_sdk" = '35'
+          test "$launcher" = 'org.rustferry.bridge.FerryActivity'
+          abi="$(sed -n 's#^lib/\([^/]*\)/.*\.so$#\1#p' "$entries" \
+            | LC_ALL=C sort -u | paste -sd, -)"
+          test "$abi" = 'arm64-v8a'
+          certificate="$(sed -n \
+            's/^Signer #1 certificate SHA-256 digest: //p' "$signature")"
+          test -n "$certificate"
+          {
+            echo 'signature_result=v2=true;v3=true'
+            echo 'zip_content_status=passed'
+            echo 'launcher_status=passed'
+            echo 'shared_library_status=passed'
+            echo "package_id=$package"
+            echo "version_code=$version_code"
+            echo "version_name=$version_name"
+            echo "min_sdk=$min_sdk"
+            echo "target_sdk=$target_sdk"
+            echo "abi=$abi"
+            echo "launcher=$launcher"
+            echo "certificate_digest=$certificate"
+            echo "build_tools=$build_tools"
+          } >> "$GITHUB_OUTPUT"
+      - name: Run APK alignment diagnostics
+        if: steps.apk.outputs.apk_created == 'true'
+        id: alignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="${{ steps.apk.outputs.apk }}"
+          out="${{ steps.apk.outputs.directory }}"
+          sanitizer="$RUNNER_TEMP/sanitize-android-diagnostic.py"
+          build_tools="${{ steps.apk.outputs.build_tools }}"
+          doctor_result="${{ steps.doctor.outputs.result }}"
           public_path() {
             local value="$1"
             value="${value//"$GITHUB_WORKSPACE"/\$GITHUB_WORKSPACE}"
@@ -672,29 +717,38 @@ jobs:
           else
             alignment_status=native_16k_alignment_failed
           fi
-          badging="$RUNNER_TEMP/apk-badging.txt"
-          "$build_tools/aapt2" dump badging "$apk" > "$badging"
-          package="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" "$badging")"
-          version_code="$(sed -n "s/^package:.* versionCode='\([^']*\)'.*/\1/p" "$badging")"
-          version_name="$(sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p" "$badging")"
-          min_sdk="$(sed -n "s/^sdkVersion:'\([^']*\)'.*/\1/p" "$badging")"
-          target_sdk="$(sed -n "s/^targetSdkVersion:'\([^']*\)'.*/\1/p" "$badging")"
-          launcher="$(sed -n \
-            "s/^launchable-activity: name='\([^']*\)'.*/\1/p" "$badging")"
-          test "$package" = 'org.rustferry.ubuntuacceptance'
-          test "$min_sdk" = '26'
-          test "$target_sdk" = '35'
-          test "$launcher" = 'org.rustferry.bridge.FerryActivity'
-          abi="$(sed -n 's#^lib/\([^/]*\)/.*\.so$#\1#p' "$entries" \
-            | LC_ALL=C sort -u | paste -sd, -)"
-          test "$abi" = 'arm64-v8a'
-          certificate="$(sed -n \
-            's/^Signer #1 certificate SHA-256 digest: //p' "$signature")"
-          test -n "$certificate"
-          signature_result='v2=true;v3=true'
-          zip_content_status=passed
-          launcher_status=passed
-
+          bad_entries="$(grep -h -E '(^|[[:space:]])BAD([[:space:]]|$)' \
+            "$out/zipalign-basic.sanitized.log" \
+            "$out/zipalign-16k.sanitized.log" \
+            | sed -n '1,20p' | paste -sd ';' - || true)"
+          {
+            echo "zipalign_basic_status=$zipalign_basic_status"
+            echo "zipalign_16k_status=$zipalign_16k_status"
+            echo "alignment_status=$alignment_status"
+            echo "validation_zipalign_path_class=$validation_public"
+            echo "validation_zipalign_sha256=$validation_binary_sha"
+            echo "validation_build_tools=$validation_build_tools"
+            echo "validation_help_status=$validation_help_status"
+            echo "rustferry_zipalign_path_class=$rustferry_public"
+            echo "rustferry_zipalign_sha256=$rustferry_binary_sha"
+            echo "rustferry_build_tools=$rustferry_build_tools"
+            echo "binaries_match=$binaries_match"
+            echo "canonical_paths_match=$canonical_paths_match"
+            echo "binary_hashes_match=$binary_hashes_match"
+            echo "build_tools_match=$build_tools_match"
+            echo "bad_entries=$bad_entries"
+          } >> "$GITHUB_OUTPUT"
+      - name: Inspect APK native libraries
+        if: >-
+          steps.apk.outputs.apk_created == 'true' &&
+          steps.alignment.conclusion == 'success'
+        id: native
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="${{ steps.apk.outputs.apk }}"
+          out="${{ steps.apk.outputs.directory }}"
+          zipalign_16k_status="${{ steps.alignment.outputs.zipalign_16k_status }}"
           shared_json="$out/shared-libraries.json"
           shared_status_file="$RUNNER_TEMP/shared-library-status.txt"
           extracted_manifest="$RUNNER_TEMP/extracted-shared-libraries.json"
@@ -817,7 +871,24 @@ jobs:
           else
             printf '[]\n' > "$elf_json"
           fi
-
+          {
+            echo "shared_library_status=$shared_library_status"
+            echo "shared_library_report=$shared_json"
+            echo "elf_alignment_report=$elf_json"
+          } >> "$GITHUB_OUTPUT"
+      - name: Collect sanitized RustFerry logs
+        if: >-
+          steps.apk.outputs.apk_created == 'true' &&
+          steps.alignment.conclusion == 'success' &&
+          steps.native.conclusion == 'success'
+        id: logs
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="${{ steps.starter.outputs.project }}"
+          result="${{ steps.build.outputs.result }}"
+          out="${{ steps.apk.outputs.directory }}"
+          sanitizer="$RUNNER_TEMP/sanitize-android-diagnostic.py"
           log_dir="$(jq -r '.data.log_dir // .data.log_directory // empty' "$result")"
           rustferry_log_source=unavailable
           case "$log_dir" in
@@ -844,7 +915,49 @@ jobs:
               printf 'unavailable\n' > "$out/rustferry-logs/$log_name"
             fi
           done
-
+      - name: Write Android acceptance evidence
+        if: >-
+          steps.apk.outputs.apk_created == 'true' &&
+          steps.alignment.conclusion == 'success' &&
+          steps.native.conclusion == 'success' &&
+          steps.logs.conclusion == 'success'
+        id: diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="${{ steps.apk.outputs.apk }}"
+          out="${{ steps.apk.outputs.directory }}"
+          apk_name="${{ steps.apk.outputs.apk_name }}"
+          apk_size="${{ steps.apk.outputs.apk_size }}"
+          apk_sha_before="${{ steps.apk.outputs.apk_sha_before }}"
+          signature_result="${{ steps.apk.outputs.signature_result }}"
+          zip_content_status="${{ steps.apk.outputs.zip_content_status }}"
+          launcher_status="${{ steps.apk.outputs.launcher_status }}"
+          package="${{ steps.apk.outputs.package_id }}"
+          version_code="${{ steps.apk.outputs.version_code }}"
+          version_name="${{ steps.apk.outputs.version_name }}"
+          min_sdk="${{ steps.apk.outputs.min_sdk }}"
+          target_sdk="${{ steps.apk.outputs.target_sdk }}"
+          abi="${{ steps.apk.outputs.abi }}"
+          launcher="${{ steps.apk.outputs.launcher }}"
+          certificate="${{ steps.apk.outputs.certificate_digest }}"
+          zipalign_basic_status="${{ steps.alignment.outputs.zipalign_basic_status }}"
+          zipalign_16k_status="${{ steps.alignment.outputs.zipalign_16k_status }}"
+          alignment_status="${{ steps.alignment.outputs.alignment_status }}"
+          validation_public="${{ steps.alignment.outputs.validation_zipalign_path_class }}"
+          validation_binary_sha="${{ steps.alignment.outputs.validation_zipalign_sha256 }}"
+          validation_build_tools="${{ steps.alignment.outputs.validation_build_tools }}"
+          validation_help_status="${{ steps.alignment.outputs.validation_help_status }}"
+          rustferry_public="${{ steps.alignment.outputs.rustferry_zipalign_path_class }}"
+          rustferry_binary_sha="${{ steps.alignment.outputs.rustferry_zipalign_sha256 }}"
+          rustferry_build_tools="${{ steps.alignment.outputs.rustferry_build_tools }}"
+          binaries_match="${{ steps.alignment.outputs.binaries_match }}"
+          canonical_paths_match="${{ steps.alignment.outputs.canonical_paths_match }}"
+          binary_hashes_match="${{ steps.alignment.outputs.binary_hashes_match }}"
+          build_tools_match="${{ steps.alignment.outputs.build_tools_match }}"
+          shared_library_status="${{ steps.native.outputs.shared_library_status }}"
+          shared_json="${{ steps.native.outputs.shared_library_report }}"
+          elf_json="${{ steps.native.outputs.elf_alignment_report }}"
           apk_sha_after="$(sha256sum "$apk" | awk '{print $1}')"
           apk_sha_stable=false
           if test "$apk_sha_after" = "$apk_sha_before"; then
@@ -1075,7 +1188,8 @@ jobs:
         if: >-
           always() &&
           steps.gate.outputs.run == 'true' &&
-          steps.build.conclusion == 'success'
+          steps.build.conclusion == 'success' &&
+          steps.apk.outputs.apk_created == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: android-source-beta-diagnostics-${{ github.run_id }}
